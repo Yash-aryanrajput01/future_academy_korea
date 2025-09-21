@@ -1,0 +1,430 @@
+import React, { createContext, useContext, useState } from 'react';
+
+type Language = 'en' | 'ko';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+const translations = {
+  en: {
+    // Navigation
+    'nav.about': 'About',
+    'nav.services': 'Services', 
+    'nav.bengaluru': 'Why Bengaluru',
+    'nav.contact': 'Contact',
+    'nav.getStarted': 'Get Started',
+    
+    // Hero
+    'hero.tagline': 'Bridging Korean Excellence with Indian Innovation',
+    'hero.title1': 'Your Gateway to',
+    'hero.title2': 'Premium Education',
+    'hero.title3': 'in India',
+    'hero.subtitle': 'Specializing in admissions to Indus International School, Bengaluru - where Korean students thrive in India\'s Silicon Valley',
+    'hero.startJourney': 'Start Your Journey',
+    'hero.learnMore': 'Learn More',
+    'hero.stat1': 'Korean Students Placed',
+    'hero.stat2': 'IT Hub in India',
+    'hero.stat3': 'Years of Excellence',
+    
+    // About
+    'about.title': 'About REBON NYC',
+    'about.subtitle': 'We are a specialized educational consultancy from South Korea, dedicated to creating pathways for Korean students to access world-class education in India\'s technology capital.',
+    'about.mission': 'Our Mission',
+    'about.missionText1': 'REBON NYC bridges the gap between Korean educational aspirations and India\'s world-renowned institutions. We specialize in facilitating admissions to prestigious schools in Bengaluru, starting with our strong partnership with Indus International School.',
+    'about.missionText2': 'Our vision extends beyond Bengaluru as we plan to expand our services to other premier educational institutions across India, creating a comprehensive network of opportunities for Korean students.',
+    'about.whyBengaluru': 'Why Bengaluru?',
+    'about.whyBengaluruText': 'India\'s Silicon Valley offers unparalleled exposure to technology and innovation',
+    'about.whyIndus': 'Why Indus International?',
+    'about.whyIndusText': 'Premium international curriculum with excellent infrastructure and global perspective',
+    'about.whyKorean': 'Why Korean Students?',
+    'about.whyKoreanText': 'Korean work ethic combined with Indian innovation creates exceptional graduates',
+    'about.culturalBridge': 'Cultural Bridge',
+    'about.culturalBridgeDesc': 'Connecting Korean educational excellence with India\'s innovation ecosystem',
+    'about.personalGuidance': 'Personal Guidance',
+    'about.personalGuidanceDesc': 'Dedicated support throughout the entire admission and adaptation process',
+    'about.focusedExpertise': 'Focused Expertise',
+    'about.focusedExpertiseDesc': 'Specialized knowledge of Indus International School and Bengaluru\'s educational landscape',
+    'about.futureVision': 'Future Vision',
+    'about.futureVisionDesc': 'Preparing students for success in the global technology and innovation economy',
+    
+    // Services
+    'services.title': 'Our Services',
+    'services.subtitle': 'Comprehensive support for Korean families seeking premium education in Bengaluru',
+    'services.admission': 'Admission Consulting',
+    'services.admissionDesc': 'Complete guidance through the application process for Indus International School',
+    'services.cultural': 'Cultural Integration',
+    'services.culturalDesc': 'Support for Korean students adapting to Indian academic and social environment',
+    'services.relocation': 'Relocation Services',
+    'services.relocationDesc': 'Comprehensive support for families moving to Bengaluru',
+    'services.academic': 'Academic Support',
+    'services.academicDesc': 'Ongoing educational support to ensure student success',
+    'services.processTitle': 'Our Process',
+    'services.processSubtitle': 'A structured approach to ensure your success from application to graduation',
+    'services.step1': 'Initial Consultation',
+    'services.step1Desc': 'Understand your educational goals and family needs',
+    'services.step2': 'School Assessment', 
+    'services.step2Desc': 'Evaluate fit with Indus International School programs',
+    'services.step3': 'Application Process',
+    'services.step3Desc': 'Guide through complete admission requirements',
+    'services.step4': 'Success & Beyond',
+    'services.step4Desc': 'Ongoing support for academic and personal growth',
+    'services.startApplication': 'Start Your Application',
+    
+    // Why Bengaluru
+    'bengaluru.title': 'Why Bengaluru?',
+    'bengaluru.subtitle': 'India\'s Silicon Valley offers the perfect environment for Korean students to thrive academically and professionally',
+    'bengaluru.itCapital': 'The IT Capital of India',
+    'bengaluru.description': 'Bengaluru is India\'s technology powerhouse, hosting the largest concentration of IT companies in the country. The city\'s innovative ecosystem provides unparalleled opportunities for students to experience cutting-edge technology and global business practices.',
+    'bengaluru.siliconValley': 'Silicon Valley of India',
+    'bengaluru.siliconValleyDesc': 'Home to global tech giants like Google, Microsoft, Amazon, and hundreds of startups',
+    'bengaluru.international': 'International Environment',
+    'bengaluru.internationalDesc': 'Cosmopolitan city with diverse international community and English as primary language',
+    'bengaluru.innovation': 'Innovation Hub',
+    'bengaluru.innovationDesc': 'Leading center for research, development, and technological advancement in Asia',
+    'bengaluru.education': 'Quality Education',
+    'bengaluru.educationDesc': 'Premium international schools with world-class faculty and infrastructure',
+    'bengaluru.indusTitle': 'Indus International School',
+    'bengaluru.indusDesc': 'Our premier partner school in Bengaluru, offering world-class education with an international perspective. Korean students thrive in this multicultural, technology-forward environment.',
+    
+    // Future Expansion
+    'expansion.title': 'Our Expansion Vision',
+    'expansion.subtitle': 'Beyond Bengaluru: Building a comprehensive network of educational partnerships across India\'s premier cities',
+    'expansion.proven': 'Proven Success in Bengaluru',
+    'expansion.provenDesc': 'Our established partnership with Indus International School has created a foundation of trust and excellence. This success model is now ready for strategic expansion across India\'s educational landscape.',
+    'expansion.nextDestinations': 'Next Destinations',
+    'expansion.nextDestinationsDesc': 'Strategic expansion to India\'s most prominent educational and economic centers',
+    'expansion.timeline': 'Expansion Timeline',
+    'expansion.timelineDesc': 'A strategic roadmap for building India\'s most comprehensive Korean education network',
+    'expansion.foundation': 'Foundation Year',
+    'expansion.foundationDesc': 'Strengthen Bengaluru operations and establish framework for expansion',
+    'expansion.growth': 'Strategic Growth',
+    'expansion.growthDesc': 'Launch operations in Mumbai and Delhi NCR with premier school partnerships',
+    'expansion.national': 'National Presence',
+    'expansion.nationalDesc': 'Complete network across 8 major cities with 50+ school partnerships',
+    'expansion.joinJourney': 'Join Our Expansion Journey',
+    
+    // Contact
+    'contact.title': 'Start Your Journey Today',
+    'contact.subtitle': 'Ready to give your child the best educational opportunities in India? Let\'s discuss how REBON NYC can help you achieve your goals.',
+    'contact.sendMessage': 'Send Us a Message',
+    'contact.formDesc': 'Fill out the form below and we\'ll get back to you within 24 hours',
+    'contact.name': 'Full Name',
+    'contact.email': 'Email Address',
+    'contact.phone': 'Phone Number',
+    'contact.service': 'Service Interest',
+    'contact.message': 'Message',
+    'contact.send': 'Send Message',
+    'contact.getInTouch': 'Get in Touch',
+    'contact.nextSteps': 'What Happens Next?',
+    'contact.ready': 'Ready to Get Started?',
+    'contact.readyDesc': 'Book a free consultation call to discuss your child\'s educational journey to India.',
+    'contact.schedule': 'Schedule Free Consultation',
+    
+    // Footer
+    'footer.description': 'Bridging Korean excellence with Indian innovation. Your trusted partner for premium education opportunities in Bengaluru and beyond.',
+    'footer.quickLinks': 'Quick Links',
+    'footer.services': 'Our Services',
+    'footer.stayUpdated': 'Stay Updated',
+    'footer.stayUpdatedDesc': 'Get the latest updates about educational opportunities and our expansion plans.',
+    'footer.contactUs': 'Contact Us',
+    'footer.copyright': '© 2024 REBON NYC. All rights reserved.',
+    
+    // Future Expansion - Cities
+    'expansion.mumbai': 'Mumbai',
+    'expansion.mumbaiDesc': 'Financial capital with premium international schools',
+    'expansion.mumbaiHighlight': 'Commercial Hub',
+    'expansion.delhi': 'Delhi NCR',
+    'expansion.delhiDesc': 'National capital region with top educational institutions',
+    'expansion.delhiHighlight': 'Political Center',
+    'expansion.pune': 'Pune',
+    'expansion.puneDesc': 'Oxford of the East with excellent academic environment',
+    'expansion.puneHighlight': 'Education Hub',
+    'expansion.chennai': 'Chennai',
+    'expansion.chennaiDesc': 'Detroit of India with strong industrial presence',
+    'expansion.chennaiHighlight': 'Industrial Center',
+    
+    // Future Expansion - Stats
+    'expansion.schoolsPipeline': 'Schools in Pipeline',
+    'expansion.schoolsPipelineDesc': 'Premium institutions across major Indian cities',
+    'expansion.targetCities': 'Target Cities',
+    'expansion.targetCitiesDesc': 'Strategic expansion to key educational hubs',
+    'expansion.students2027': 'Students by 2027',
+    'expansion.students2027Desc': 'Growing Korean student community in India',
+    'expansion.growthProjection': 'Growth Projection',
+    'expansion.growthProjectionDesc': 'Expected expansion in next 3 years',
+    
+    // Why Bengaluru - Stats
+    'bengaluru.itExports': 'of India\'s IT exports',
+    'bengaluru.cityPopulation': 'city population',
+    'bengaluru.techCluster': 'largest tech cluster globally',
+    'bengaluru.multinationalCompanies': 'multinational companies',
+    'bengaluru.universityAcceptance': 'University Acceptance Rate',
+    'bengaluru.globalUniversities': 'Global Universities',
+    'bengaluru.koreanStudentSupport': 'Korean Student Support',
+    'bengaluru.technologyIntegration': 'Technology Integration',
+    'bengaluru.culturalDiversity': 'Cultural Diversity',
+    'bengaluru.excellent': 'Excellent',
+    'bengaluru.dedicated': 'Dedicated',
+    'bengaluru.advanced': 'Advanced',
+    'bengaluru.outstanding': 'Outstanding',
+
+    // IB Curriculum
+    'ib.title': 'IB Curriculum Excellence',
+    'ib.subtitle': 'The IB curriculum at Indus International School Bangalore is designed to provide holistic education and academic excellence. What sets this IB School in Bangalore apart is its emphasis on motivating students to become lifelong learners who seek experiential and transformational knowledge.',
+    'ib.empoweringTitle': 'Empowering Student Success',
+    'ib.empoweringDesc1': 'The IB curriculum empowers students to take charge of their own learning journey and develop the skills and confidence necessary to thrive and make a lasting impact.',
+    'ib.empoweringDesc2': 'Moreover, the IB curriculum at Indus International Boarding School Bangalore also empowers teachers to become architects of learning excellence. They work alongside engaged colleagues in a rewarding career supported by a strong global network.',
+    'ib.empoweringDesc3': 'The IB curriculum brings schools a strong reputation for successful outcomes that uplift the entire community. The programmes are philosophically aligned and consistent with the International Baccalaureate\'s pedagogical approach.',
+    'ib.specialTitle': 'What Makes Us Special',
+    'ib.holisticTitle': 'Holistic Education',
+    'ib.holisticDesc': 'Develops intellectual, personal, emotional and social skills',
+    'ib.lifelongTitle': 'Lifelong Learning',
+    'ib.lifelongDesc': 'Motivates students to become independent, lifelong learners',
+    'ib.globalTitle': 'Global Perspective',
+    'ib.globalDesc': 'Fosters international-mindedness and cultural awareness',
+    'ib.excellenceTitle': 'Academic Excellence',
+    'ib.excellenceDesc': 'Strong reputation for successful educational outcomes',
+    'ib.programsTitle': 'Complete IB Programme Offerings',
+    'ib.programsSubtitle': 'Indus International School Bangalore is an IB School in Bangalore that offers all four IB programs.',
+    'ib.pypTitle': 'Primary Years Programme (PYP)',
+    'ib.pypAge': 'Ages 3-12',
+    'ib.pypDesc': 'Focuses on the development of the whole child as an inquirer, both in the classroom and in the world outside.',
+    'ib.mypTitle': 'Middle Years Programme (MYP)',
+    'ib.mypAge': 'Ages 11-16',
+    'ib.mypDesc': 'A challenging framework that encourages students to make practical connections between their studies and the real world.',
+    'ib.dpTitle': 'Diploma Programme (DP)',
+    'ib.dpAge': 'Ages 16-19',
+    'ib.dpDesc': 'A rigorous pre-university course of study that leads to examinations and prepares students for university and life beyond.',
+    'ib.cpTitle': 'Career-related Programme (CP)',
+    'ib.cpAge': 'Ages 16-19',
+    'ib.cpDesc': 'Designed for students who wish to engage in career-related learning while gaining transferable and lifelong skills.',
+    'ib.ctaTitle': 'Ready to Experience IB Excellence?',
+    'ib.ctaDesc': 'Join our community of lifelong learners and discover how the IB curriculum can transform your child\'s educational journey.',
+    'ib.ctaLearnMore': 'Learn More About IB',
+    'ib.ctaSchedule': 'Schedule Campus Visit',
+  },
+  ko: {
+    // Navigation
+    'nav.about': '회사 소개',
+    'nav.services': '서비스',
+    'nav.bengaluru': '벵갈루루의 장점',
+    'nav.contact': '연락처',
+    'nav.getStarted': '시작하기',
+    
+    // Hero
+    'hero.tagline': '한국의 우수성과 인도의 혁신을 연결합니다',
+    'hero.title1': '인도 최고의',
+    'hero.title2': '프리미엄 교육',
+    'hero.title3': '으로의 관문',
+    'hero.subtitle': '인도의 실리콘밸리 벵갈루루, 인더스 인터내셔널 스쿨 입학 전문 - 한국 학생들이 성공하는 곳',
+    'hero.startJourney': '여정 시작하기',
+    'hero.learnMore': '자세히 알아보기',
+    'hero.stat1': '한국 학생 배치',
+    'hero.stat2': '인도 IT 허브',
+    'hero.stat3': '년의 우수성',
+    
+    // About
+    'about.title': 'REBON NYC 소개',
+    'about.subtitle': '저희는 한국의 전문 교육 컨설팅 회사로, 한국 학생들이 인도의 기술 수도에서 세계적 수준의 교육을 받을 수 있는 길을 만드는 데 전념하고 있습니다.',
+    'about.mission': '우리의 사명',
+    'about.missionText1': 'REBON NYC는 한국의 교육적 열망과 인도의 세계적으로 유명한 교육기관 사이의 격차를 메웁니다. 인더스 인터내셔널 스쿨과의 강력한 파트너십을 시작으로 벵갈루루의 명문 학교 입학을 전문적으로 지원합니다.',
+    'about.missionText2': '우리의 비전은 벵갈루루를 넘어 인도 전역의 다른 프리미엄 교육기관으로 서비스를 확장하여 한국 학생들을 위한 포괄적인 기회 네트워크를 구축하는 것입니다.',
+    'about.whyBengaluru': '왜 벵갈루루인가?',
+    'about.whyBengaluruText': '인도의 실리콘밸리는 기술과 혁신에 대한 비할 데 없는 노출을 제공합니다',
+    'about.whyIndus': '왜 인더스 인터내셔널인가?',
+    'about.whyIndusText': '우수한 인프라와 글로벌 관점을 갖춘 프리미엄 국제 커리큘럼',
+    'about.whyKorean': '왜 한국 학생들인가?',
+    'about.whyKoreanText': '한국의 근면성과 인도의 혁신이 결합되어 뛰어난 졸업생을 만들어냅니다',
+    'about.culturalBridge': '문화적 가교',
+    'about.culturalBridgeDesc': '한국의 교육 우수성과 인도의 혁신 생태계를 연결',
+    'about.personalGuidance': '개인별 지도',
+    'about.personalGuidanceDesc': '입학부터 적응까지 전 과정에 걸친 전담 지원',
+    'about.focusedExpertise': '전문적 역량',
+    'about.focusedExpertiseDesc': '인더스 인터내셔널 스쿨과 벵갈루루 교육 환경에 대한 전문 지식',
+    'about.futureVision': '미래 비전',
+    'about.futureVisionDesc': '글로벌 기술 및 혁신 경제에서의 성공을 위한 학생 준비',
+    
+    // Services
+    'services.title': '우리의 서비스',
+    'services.subtitle': '벵갈루루에서 프리미엄 교육을 원하는 한국 가족을 위한 종합 지원',
+    'services.admission': '입학 컨설팅',
+    'services.admissionDesc': '인더스 인터내셔널 스쿨 지원 과정 전반에 대한 완전한 가이드',
+    'services.cultural': '문화 적응 지원',
+    'services.culturalDesc': '인도의 학업 및 사회 환경에 적응하는 한국 학생들을 위한 지원',
+    'services.relocation': '이주 서비스',
+    'services.relocationDesc': '벵갈루루로 이주하는 가족을 위한 종합적인 지원',
+    'services.academic': '학업 지원',
+    'services.academicDesc': '학생의 성공을 보장하기 위한 지속적인 교육 지원',
+    'services.processTitle': '우리의 과정',
+    'services.processSubtitle': '지원부터 졸업까지 성공을 보장하는 체계적인 접근 방식',
+    'services.step1': '초기 상담',
+    'services.step1Desc': '교육 목표와 가족의 필요사항 파악',
+    'services.step2': '학교 평가',
+    'services.step2Desc': '인더스 인터내셔널 스쿨 프로그램과의 적합성 평가',
+    'services.step3': '지원 과정',
+    'services.step3Desc': '완전한 입학 요건에 대한 안내',
+    'services.step4': '성공과 그 이후',
+    'services.step4Desc': '학업 및 개인 성장을 위한 지속적인 지원',
+    'services.startApplication': '지원 시작하기',
+    
+    // Why Bengaluru
+    'bengaluru.title': '왜 벵갈루루인가?',
+    'bengaluru.subtitle': '인도의 실리콘밸리는 한국 학생들이 학업적으로나 전문적으로 성공할 수 있는 완벽한 환경을 제공합니다',
+    'bengaluru.itCapital': '인도의 IT 수도',
+    'bengaluru.description': '벵갈루루는 인도의 기술 강국으로, 국내 최대 규모의 IT 기업 집중지입니다. 이 도시의 혁신적인 생태계는 학생들에게 최첨단 기술과 글로벌 비즈니스 관행을 경험할 수 있는 비할 데 없는 기회를 제공합니다.',
+    'bengaluru.siliconValley': '인도의 실리콘밸리',
+    'bengaluru.siliconValleyDesc': '구글, 마이크로소프트, 아마존과 수백 개의 스타트업 등 글로벌 기술 거대 기업들의 본거지',
+    'bengaluru.international': '국제적 환경',
+    'bengaluru.internationalDesc': '다양한 국제 커뮤니티와 영어가 주요 언어인 국제적인 도시',
+    'bengaluru.innovation': '혁신 허브',
+    'bengaluru.innovationDesc': '아시아의 연구, 개발 및 기술 발전의 선도적 중심지',
+    'bengaluru.education': '양질의 교육',
+    'bengaluru.educationDesc': '세계적 수준의 교수진과 인프라를 갖춘 프리미엄 국제 학교',
+    'bengaluru.indusTitle': '인더스 인터내셔널 스쿨',
+    'bengaluru.indusDesc': '벵갈루루에 있는 우리의 프리미어 파트너 학교로, 국제적 관점으로 세계적 수준의 교육을 제공합니다. 한국 학생들이 이 다문화적이고 기술 지향적인 환경에서 성공하고 있습니다.',
+    
+    // Future Expansion
+    'expansion.title': '우리의 확장 비전',
+    'expansion.subtitle': '벵갈루루를 넘어서: 인도의 주요 도시에 걸쳐 포괄적인 교육 파트너십 네트워크 구축',
+    'expansion.proven': '벵갈루루에서의 입증된 성공',
+    'expansion.provenDesc': '인더스 인터내셔널 스쿨과의 확고한 파트너십은 신뢰와 우수성의 기반을 만들었습니다. 이 성공 모델은 이제 인도의 교육 환경 전반에 걸친 전략적 확장을 위해 준비되었습니다.',
+    'expansion.nextDestinations': '다음 목적지',
+    'expansion.nextDestinationsDesc': '인도의 가장 저명한 교육 및 경제 중심지로의 전략적 확장',
+    'expansion.timeline': '확장 일정',
+    'expansion.timelineDesc': '인도 최고의 포괄적인 한국 교육 네트워크 구축을 위한 전략적 로드맵',
+    'expansion.foundation': '기반 구축의 해',
+    'expansion.foundationDesc': '벵갈루루 운영 강화 및 확장을 위한 프레임워크 구축',
+    'expansion.growth': '전략적 성장',
+    'expansion.growthDesc': '프리미엄 학교 파트너십과 함께 뭄바이와 델리 NCR에서 운영 시작',
+    'expansion.national': '전국적 입지',
+    'expansion.nationalDesc': '50개 이상의 학교 파트너십과 함께 8개 주요 도시에 걸친 완전한 네트워크',
+    'expansion.joinJourney': '우리의 확장 여정에 함께하세요',
+    
+    // Contact
+    'contact.title': '오늘 여정을 시작하세요',
+    'contact.subtitle': '자녀에게 인도에서 최고의 교육 기회를 제공할 준비가 되셨나요? REBON NYC가 어떻게 목표 달성을 도울 수 있는지 논의해보겠습니다.',
+    'contact.sendMessage': '메시지 보내기',
+    'contact.formDesc': '아래 양식을 작성해 주시면 24시간 내에 연락드리겠습니다',
+    'contact.name': '성명',
+    'contact.email': '이메일 주소',
+    'contact.phone': '전화번호',
+    'contact.service': '관심 서비스',
+    'contact.message': '메시지',
+    'contact.send': '메시지 보내기',
+    'contact.getInTouch': '연락하기',
+    'contact.nextSteps': '다음 단계는 무엇인가요?',
+    'contact.ready': '시작할 준비가 되셨나요?',
+    'contact.readyDesc': '자녀의 인도 교육 여정에 대해 논의할 무료 상담 통화를 예약하세요.',
+    'contact.schedule': '무료 상담 예약',
+    
+    // Footer
+    'footer.description': '한국의 우수성과 인도의 혁신을 연결합니다. 벵갈루루와 그 너머의 프리미엄 교육 기회를 위한 신뢰할 수 있는 파트너입니다.',
+    'footer.quickLinks': '빠른 링크',
+    'footer.services': '우리의 서비스',
+    'footer.stayUpdated': '최신 소식 받기',
+    'footer.stayUpdatedDesc': '교육 기회와 확장 계획에 대한 최신 업데이트를 받아보세요.',
+    'footer.contactUs': '연락하기',
+    'footer.copyright': '© 2024 REBON NYC. 모든 권리 보유.',
+    
+    // Future Expansion - Cities
+    'expansion.mumbai': '뭄바이',
+    'expansion.mumbaiDesc': '프리미엄 국제 학교가 있는 금융 수도',
+    'expansion.mumbaiHighlight': '상업 중심지',
+    'expansion.delhi': '델리 NCR',
+    'expansion.delhiDesc': '최고의 교육기관이 있는 국가 수도권',
+    'expansion.delhiHighlight': '정치 중심지',
+    'expansion.pune': '푸네',
+    'expansion.puneDesc': '우수한 학업 환경을 갖춘 동양의 옥스포드',
+    'expansion.puneHighlight': '교육 중심지',
+    'expansion.chennai': '첸나이',
+    'expansion.chennaiDesc': '강력한 산업 존재감을 가진 인도의 디트로이트',
+    'expansion.chennaiHighlight': '산업 중심지',
+    
+    // Future Expansion - Stats
+    'expansion.schoolsPipeline': '파이프라인 학교',
+    'expansion.schoolsPipelineDesc': '인도 주요 도시의 프리미엄 교육기관',
+    'expansion.targetCities': '목표 도시',
+    'expansion.targetCitiesDesc': '주요 교육 허브로의 전략적 확장',
+    'expansion.students2027': '2027년까지 학생 수',
+    'expansion.students2027Desc': '인도에서 성장하는 한국 학생 커뮤니티',
+    'expansion.growthProjection': '성장 예측',
+    'expansion.growthProjectionDesc': '향후 3년간 예상 확장',
+    
+    // Why Bengaluru - Stats
+    'bengaluru.itExports': '인도 IT 수출의',
+    'bengaluru.cityPopulation': '도시 인구',
+    'bengaluru.techCluster': '글로벌 최대 기술 클러스터',
+    'bengaluru.multinationalCompanies': '다국적 기업',
+    'bengaluru.universityAcceptance': '대학 합격률',
+    'bengaluru.globalUniversities': '글로벌 대학',
+    'bengaluru.koreanStudentSupport': '한국 학생 지원',
+    'bengaluru.technologyIntegration': '기술 통합',
+    'bengaluru.culturalDiversity': '문화적 다양성',
+    'bengaluru.excellent': '우수',
+    'bengaluru.dedicated': '전담',
+    'bengaluru.advanced': '고급',
+    'bengaluru.outstanding': '탁월',
+
+    // IB Curriculum
+    'ib.title': 'IB 커리큘럼 우수성',
+    'ib.subtitle': '인더스 인터내셔널 스쿨 방갈로르의 IB 커리큘럼은 전체적 교육과 학업 우수성을 제공하도록 설계되었습니다. 이 방갈로르 IB 학교를 차별화하는 것은 학생들이 경험적이고 변혁적인 지식을 추구하는 평생 학습자가 되도록 동기를 부여하는 데 중점을 둔다는 것입니다.',
+    'ib.empoweringTitle': '학생 성공 지원',
+    'ib.empoweringDesc1': 'IB 커리큘럼은 학생들이 자신의 학습 여정을 주도하고 번영하고 지속적인 영향을 미치는 데 필요한 기술과 자신감을 개발할 수 있도록 합니다.',
+    'ib.empoweringDesc2': '또한 인더스 인터내셔널 보딩 스쿨 방갈로르의 IB 커리큘럼은 교사들이 학습 우수성의 건축가가 되도록 지원합니다. 그들은 강력한 글로벌 네트워크로 지원되는 보람 있는 경력에서 참여하는 동료들과 함께 일합니다.',
+    'ib.empoweringDesc3': 'IB 커리큘럼은 전체 커뮤니티를 향상시키는 성공적인 결과에 대한 강력한 평판을 학교에 가져다줍니다. 프로그램들은 국제 바칼로레아의 교육학적 접근법과 철학적으로 일치하고 일관성이 있습니다.',
+    'ib.specialTitle': '우리를 특별하게 만드는 것',
+    'ib.holisticTitle': '전체적 교육',
+    'ib.holisticDesc': '지적, 개인적, 감정적, 사회적 기술을 개발합니다',
+    'ib.lifelongTitle': '평생 학습',
+    'ib.lifelongDesc': '학생들이 독립적이고 평생 학습자가 되도록 동기를 부여합니다',
+    'ib.globalTitle': '글로벌 관점',
+    'ib.globalDesc': '국제적 사고와 문화적 인식을 촉진합니다',
+    'ib.excellenceTitle': '학업 우수성',
+    'ib.excellenceDesc': '성공적인 교육 결과에 대한 강력한 평판',
+    'ib.programsTitle': '완전한 IB 프로그램 제공',
+    'ib.programsSubtitle': '인더스 인터내셔널 스쿨 방갈로르는 4가지 IB 프로그램을 모두 제공하는 방갈로르의 IB 학교입니다.',
+    'ib.pypTitle': '초등학교 프로그램 (PYP)',
+    'ib.pypAge': '3-12세',
+    'ib.pypDesc': '교실과 외부 세계 모두에서 탐구자로서 전체 아이의 발달에 중점을 둡니다.',
+    'ib.mypTitle': '중학교 프로그램 (MYP)',
+    'ib.mypAge': '11-16세',
+    'ib.mypDesc': '학생들이 자신의 학습과 실제 세계 사이의 실질적인 연결을 만들도록 격려하는 도전적인 프레임워크입니다.',
+    'ib.dpTitle': '디플로마 프로그램 (DP)',
+    'ib.dpAge': '16-19세',
+    'ib.dpDesc': '시험으로 이어지고 학생들을 대학과 그 이후의 삶을 위해 준비시키는 엄격한 대학 준비 과정입니다.',
+    'ib.cpTitle': '진로 관련 프로그램 (CP)',
+    'ib.cpAge': '16-19세',
+    'ib.cpDesc': '전이 가능하고 평생 기술을 습득하면서 진로 관련 학습에 참여하고자 하는 학생들을 위해 설계되었습니다.',
+    'ib.ctaTitle': 'IB 우수성을 경험할 준비가 되셨나요?',
+    'ib.ctaDesc': '평생 학습자 커뮤니티에 참여하고 IB 커리큘럼이 자녀의 교육 여정을 어떻게 변화시킬 수 있는지 발견하세요.',
+    'ib.ctaLearnMore': 'IB에 대해 더 알아보기',
+    'ib.ctaSchedule': '캠퍼스 방문 예약',
+  }
+};
+
+export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [language, setLanguage] = useState<Language>('en');
+
+  const t = (key: string): string => {
+    return translations[language][key as keyof typeof translations['en']] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = () => {
+  const context = useContext(LanguageContext);
+  if (context === undefined) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+};
